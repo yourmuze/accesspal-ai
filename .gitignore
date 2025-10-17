@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Env
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.log
+*.pid
+*.db
