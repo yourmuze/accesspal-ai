@@ -1,10 +1,9 @@
-version: '3.9'
+version: "3.9"
 
 services:
   postgres:
     image: postgres:15
     container_name: accesspal_postgres
-    restart: always
     environment:
       POSTGRES_USER: accesspal
       POSTGRES_PASSWORD: accesspal
@@ -13,6 +12,26 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  redis:
+    image: redis:7
+    container_name: accesspal_redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  celery:
+    build: ../backend
+    command: celery -A workers.tasks worker --loglevel=info
+    depends_on:
+      - redis
+      - postgres
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ../backend:/app
 
 volumes:
   postgres_data:

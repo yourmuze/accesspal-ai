@@ -1,16 +1,27 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
 venv/
-
-# Env
 .env
 
-# IDE
+# VS Code
 .vscode/
-.idea/
 
 # Docker
+*.pid
 *.log
 *.pid
 *.db
+*~*
+*.DS_Store
+
+# HuggingFace / models cache
+.cache/
+*.onnx
+*.safetensors
+*.pt
